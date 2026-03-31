@@ -1,0 +1,18 @@
+# ansible/playbook3.yml
+- name: Playbook 3
+  hosts:
+    - group1
+    - group2
+  vars:
+    playbook3localVariable1: abc
+  tasks:
+    - name: Run command for playbook 3 local variable 1
+      command: echo "Echoing playbook 3 local variable -> {{ playbook3localVariable1 }}"
+    - name: Run command for group 1 variable 1
+      command: echo "Echoing group 1 variable 1 -> {{ group1Variable1 }}"
+      when: "'group1' in group_names"
+    - name: Run command for group 2 variable 1
+      command: echo "Echoing group 2 variable 1 -> {{ group2Variable1 }}"
+      when: "'group2' in group_names"
+    - name: Run command for API key
+      command: echo "Echoing API key -> {{ apiKey }}"

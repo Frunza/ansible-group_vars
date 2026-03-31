@@ -1,0 +1,13 @@
+# ansible/playbook1.yml
+- name: Playbook 1
+  hosts:
+    - group1
+  vars:
+    playbook1localVariable1: 123
+  tasks:
+    - name: Run command for playbook 1 local variable 1
+      command: echo "Echoing playbook 1 local variable 1 -> {{ playbook1localVariable1 }}"
+    - name: Run command for group 1 variable 1
+      command: echo "Echoing group 1 variable 1 -> {{ group1Variable1 }}"
+    - name: Run command for API key
+      command: echo "Echoing API key -> {{ apiKey }}"

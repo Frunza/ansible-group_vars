@@ -1,0 +1,17 @@
+# ansible/playbook5.yml
+- name: Playbook 5
+  hosts:
+    - group1
+  vars:
+    playbook5localVariable1: abc
+  vars_files:
+    - group_vars/group2.yml
+  tasks:
+    - name: Run command for playbook 5 local variable 1
+      command: echo "Echoing playbook 5 local variable 1 -> {{ playbook5localVariable1 }}"
+    - name: Run command for group 1 variable 1
+      command: echo "Echoing group 1 variable 1 -> {{ group1Variable1 }}"
+    - name: Run command for group 2 variable 1
+      command: echo "Echoing group 2 variable 1 -> {{ group2Variable1 }}"
+    - name: Run command for API key
+      command: echo "Echoing API key -> {{ apiKey }}"

@@ -1,0 +1,11 @@
+# ansible/playbook2.yml
+- name: Playbook 2
+  hosts:
+    - 192.168.2.93
+  vars:
+    playbook2localVariable1: abc
+  tasks:
+    - name: Run command for playbook 2 local variable 1
+      command: echo "Echoing playbook 2 local variable 1 -> {{ playbook2localVariable1 }}"
+    - name: Run command for API key
+      command: echo "Echoing API key -> {{ apiKey }}"
